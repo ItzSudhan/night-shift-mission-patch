@@ -176,6 +176,8 @@ def city(c, dm):
         h = 70 + rnd % 90
         if 430 < x < 600:
             h = 48 + rnd % 26
+        elif x < 370 or x > 650:
+            h += 36
         blds.append((x, w, h, rnd))
         x += w + 4
     for x, w, h, seed in blds:
