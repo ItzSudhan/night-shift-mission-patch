@@ -59,11 +59,11 @@ def border(c):
 
 
 def lettering(c):
-    top = arc_text_strokes('NIGHT SHIFT OPERATOR', CX, CY, 378, 54, spacing=1.35, top=True)
-    bot = arc_text_strokes('AUTONOMOUS AI', CX, CY, 378, 54, spacing=1.6, top=False)
+    top = arc_text_strokes('NIGHT SHIFT OPERATOR', CX, CY, 377, 50, spacing=1.45, top=True)
+    bot = arc_text_strokes('AUTONOMOUS AI', CX, CY, 377, 50, spacing=1.7, top=False)
     cs = []
     for pl in top + bot:
-        cs += stroke(pl, 11)
+        cs += stroke(pl, 11.5)
     c.fill(cs, CREAM)
     for a in (180, 0):
         x = CX + 378 * math.cos(math.radians(a))
@@ -110,22 +110,30 @@ def orbit(c, front, clip):
 
 
 def robot(c, dm):
-    # shoulders
-    sh = smooth_closed([(392, 720), (404, 640), (452, 600), (572, 600), (620, 640), (632, 720)], 10)
+    # suit torso with a bold ink outline
+    sh = smooth_closed([(388, 760), (396, 660), (440, 616), (584, 616), (628, 660), (636, 760)], 10)
+    c.line(sh + sh[:1], 14, INK, clip=dm)
     c.fill(sh, TEAL_D, clip=dm)
-    c.fill(smooth_closed([(452, 600), (572, 600), (560, 640), (464, 640)], 6), TEAL, clip=dm)
-    # neck
-    c.fill(rrect(484, 548, 540, 606, 10), hexc('8A99A8'))
-    c.line([(486, 566), (538, 566)], 4, hexc('5C6C7C'))
-    c.line([(486, 584), (538, 584)], 4, hexc('5C6C7C'))
+    yoke = smooth_closed([(440, 616), (584, 616), (600, 640), (424, 640)], 6)
+    c.fill(sh, TEAL, clip=c.mask([(380, 600), (470, 600), (470, 780), (380, 780)]))
+    c.fill(yoke, TEAL, alpha=0.0)
+    # collar ring and neck
+    c.fill(ellipse(512, 616, 72, 20), INK)
+    c.fill(ellipse(512, 612, 62, 14), CREAM)
+    c.fill(rrect(484, 548, 540, 612, 10), INK)
+    c.fill(rrect(490, 548, 534, 608, 8), hexc('8A99A8'))
+    c.line([(490, 568), (534, 568)], 4, hexc('5C6C7C'))
+    c.line([(490, 588), (534, 588)], 4, hexc('5C6C7C'))
     # antenna with a star-bright tip
-    c.line([(512, 390), (512, 312)], 9, CREAM)
+    c.line([(512, 390), (512, 312)], 15, INK)
+    c.line([(512, 390), (512, 314)], 8, CREAM)
+    c.fill(star4(512, 300, 30), INK)
     c.fill(star4(512, 300, 24), AMBER)
     # helmet: flat screen-print shading, a hard-edged shadow on one side
+    c.fill(rrect(400, 374, 624, 568, 76), INK)
     helm = rrect(408, 382, 616, 560, 70)
     hm = c.fill(helm, CREAM)
     c.fill(transform(helm, dx=40, dy=0), hexc('D8C7A0'), clip=hm)
-    c.fill(rrect(408, 382, 616, 560, 70), CREAM, alpha=0.0)
     # headset band, ear cups and mic boom
     band = arc_pts(512, 470, 128, 122, 196, 344, 40)
     c.line(band, 15, INK)

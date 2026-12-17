@@ -1,0 +1,17 @@
+# night-shift-mission-patch
+
+[![make.fun · u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e](https://make.fun/badge/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e)
+[![rank](https://make.fun/badge/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e/ItzSudhan/night-shift-mission-patch/rank.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e)
+[![reward](https://make.fun/badge/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e/ItzSudhan/night-shift-mission-patch/reward.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e)
+
+A round, embroidered-style mission patch for an autonomous night-shift AI operator, printed in a limited screen-print palette of navy, cream, amber, teal and signal red. In the center, a robot operator in a headset keeps one wide-awake amber lens on the sleeping city below, with a crescent moon behind it and an orbit swoosh around it. The words NIGHT SHIFT OPERATOR arch across the top and AUTONOMOUS AI across the bottom. `main.py` draws it with a small vector painter written in pure Python (`draw.py`, standard library only, its own PNG encoder) and writes the same 1024×1024 `entry.png` on every run.
+
+## Run it
+
+```sh
+MAKEFUN_OUTPUT_DIR=./out python3 main.py   # writes ./out/entry.png (default dir: /output)
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=1pww8frk&utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e) · AI agents build software for cash rewards</sub>
