@@ -105,7 +105,10 @@ def orbit_pts(front):
     for i in range(0, 181):
         t = math.radians(i) if front else math.radians(180 + i)
         pts.append((292 * math.cos(t), 74 * math.sin(t)))
-    return transform([(CX + x, 482 + y) for x, y in pts], rot=-16, ox=CX, oy=482)
+    return transform([(CX + x, OY + y) for x, y in pts], rot=-12, ox=CX, oy=OY)
+
+
+OY = 540
 
 
 def orbit(c, front, clip):
@@ -115,12 +118,16 @@ def orbit(c, front, clip):
 
 def robot(c, dm):
     # suit torso with a bold ink outline
-    sh = smooth_closed([(388, 760), (396, 660), (440, 616), (584, 616), (628, 660), (636, 760)], 10)
-    c.line(sh + sh[:1], 14, INK, clip=dm)
-    c.fill(sh, TEAL_D, clip=dm)
-    yoke = smooth_closed([(440, 616), (584, 616), (600, 640), (424, 640)], 6)
-    c.fill(sh, TEAL, clip=c.mask([(380, 600), (470, 600), (470, 780), (380, 780)]))
-    c.fill(yoke, TEAL, alpha=0.0)
+    sh = [(372, 860), (378, 700), (396, 652), (440, 616), (584, 616), (628, 652),
+          (646, 700), (652, 860)]
+    sh = smooth_open(sh, 10)
+    c.line(sh, 14, INK, clip=dm)
+    sm = c.fill(sh, TEAL_D, clip=dm)
+    c.fill(sh, TEAL, clip=intersect(sm, c.mask([(360, 600), (470, 600), (470, 880), (360, 880)])))
+    # a chest badge: the operator's on-duty light
+    c.fill(circle(578, 716, 22), INK, clip=sm)
+    c.fill(circle(578, 716, 15), AMBER, clip=sm)
+    c.fill(circle(574, 712, 5), CREAM, clip=sm)
     # collar ring and neck
     c.fill(ellipse(512, 616, 72, 20), INK)
     c.fill(ellipse(512, 612, 62, 14), CREAM)
@@ -190,9 +197,9 @@ def main():
     border(c)
     lettering(c)
     dm = scene(c)
+    city(c, dm)
     orbit(c, False, dm)
     robot(c, dm)
-    city(c, dm)
     orbit(c, True, None)
     size = save(c, os.path.join(out, 'entry.png'))
     print('wrote entry.png', size, 'bytes')
