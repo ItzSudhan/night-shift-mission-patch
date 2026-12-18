@@ -82,6 +82,14 @@ def lettering(c):
 
 def sky(c):
     dm = c.fill(circle(CX, CY, 324), stops((0, 188), (0, 836), [hexc('0A1130'), NAVY, hexc('1E3F6E')]))
+    # screen-print halftone glow rising behind the rooftops
+    for gy in range(560, 800, 15):
+        for gx in range(190, 840, 15):
+            x = gx + (7 if (gy // 15) % 2 else 0)
+            t = (gy - 560) / 240
+            r = 0.8 + 4.6 * t * t
+            if (x - CX) ** 2 + (gy - CY) ** 2 < 318 ** 2:
+                c.fill(circle(x, gy, r, 10), TEAL, alpha=0.45, clip=dm)
     for x, y, r in ((300, 300, 12), (740, 330, 16), (690, 250, 8), (780, 470, 9),
                     (262, 600, 7), (410, 236, 7), (800, 590, 6)):
         c.fill(star4(x, y, r), CREAM, clip=dm)
